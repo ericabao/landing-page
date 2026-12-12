@@ -1,0 +1,33 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Navbar from "../components/Navbar.astro";
+import Footer from "../components/Footer.astro";
+import { siteMeta, navData, footerData, legalPagesData } from "../data/siteContent";
+
+const page = legalPagesData.privacy;
+const subpageNav = {
+  ...navData,
+  links: navData.links.map((l) => ({ ...l, href: `/${l.href}` })),
+  cta: { ...navData.cta, href: `/${navData.cta.href}` },
+};
+---
+
+<BaseLayout title={page.title} description={page.description}>
+  <Navbar brandName={siteMeta.brandName} {...subpageNav} />
+
+<main class="mx-auto w-full max-w-3xl flex-1 px-6 py-20">
+    <h1 class="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl dark:text-white">{page.heading}</h1>
+    <p class="mt-2 text-sm text-slate-500 dark:text-slate-400">Last updated: {page.lastUpdated}</p>
+
+    <div class="mt-10 space-y-8">
+      {page.sections.map((section) => (
+        <section>
+          <h2 class="text-xl font-semibold text-slate-900 dark:text-white">{section.heading}</h2>
+          <p class="mt-2 leading-relaxed text-slate-600 dark:text-slate-400">{section.body}</p>
+        </section>
+      ))}
+    </div>
+  </main>
+
+  <Footer {...footerData} />
+</BaseLayout>

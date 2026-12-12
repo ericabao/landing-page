@@ -1,11 +1,38 @@
 ---
-import Welcome from '../components/Welcome.astro';
-import Layout from '../layouts/Layout.astro';
-
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Navbar from "../components/Navbar.astro";
+import Hero from "../components/Hero.astro";
+import LogoCloud from "../components/LogoCloud.astro";
+import Features from "../components/Features.astro";
+import Testimonials from "../components/Testimonials.astro";
+import Pricing from "../components/Pricing.astro";
+import Faq from "../components/Faq.astro";
+import Newsletter from "../components/Newsletter.astro";
+import Footer from "../components/Footer.astro";
+import {
+  siteMeta,
+  navData,
+  heroData,
+  logoCloudData,
+  featuresData,
+  testimonialsData,
+  pricingData,
+  faqData,
+  newsletterData,
+  footerData,
+} from "../data/siteContent";
 ---
 
-<Layout>
-	<Welcome />
-</Layout>
+<BaseLayout title={siteMeta.title} description={siteMeta.description}>
+  <Navbar brandName={siteMeta.brandName} {...navData} />
+  <main>
+    <Hero {...heroData} />
+    <LogoCloud {...logoCloudData} />
+    <Features {...featuresData} />
+    <Testimonials {...testimonialsData} />
+    <Pricing {...pricingData} />
+    <Faq {...faqData} />
+    <Newsletter {...newsletterData} />
+  </main>
+  <Footer {...footerData} />
+</BaseLayout>

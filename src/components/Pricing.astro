@@ -1,0 +1,65 @@
+---
+import type { PricingTier } from "../data/siteContent";
+
+interface Props {
+  heading: string;
+  subheading?: string;
+  tiers: PricingTier[];
+}
+
+const { heading, subheading, tiers } = Astro.props;
+---
+
+<section id="pricing" class="bg-slate-50/80 px-6 py-20 dark:bg-slate-900/40">
+  <div class="mx-auto max-w-6xl">
+    <div class="mx-auto max-w-2xl text-center">
+      <h2 class="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl dark:text-white">{heading}</h2>
+      {subheading && <p class="mt-3 text-slate-600 dark:text-slate-400">{subheading}</p>}
+    </div>
+    <div class="mt-12 grid gap-8 lg:grid-cols-3">
+      {tiers.map((tier) => (
+        <div
+          class:list={[
+            "relative flex flex-col justify-between rounded-2xl bg-white p-8 dark:bg-slate-900",
+            tier.highlighted
+              ? "border-2 border-brand shadow-lg dark:border-brand-dark"
+              : "border border-slate-200 dark:border-slate-800",
+          ]}
+        >
+          {tier.highlighted && (
+            <span class="absolute -top-3.5 right-6 rounded-full bg-brand px-3 py-0.5 text-xs font-semibold text-white dark:bg-brand-dark dark:text-slate-950">
+              Most Popular
+            </span>
+          )}
+          <div>
+            <h3 class="text-xl font-semibold text-slate-900 dark:text-white">{tier.name}</h3>
+            <p class="mt-2 text-sm text-slate-600 dark:text-slate-400">{tier.description}</p>
+            <div class="mt-6 flex items-baseline gap-1">
+              <span class="text-4xl font-extrabold text-slate-900 dark:text-white">{tier.price}</span>
+              <span class="text-slate-500 dark:text-slate-400">{tier.period}</span>
+            </div>
+            <ul class="mt-6 space-y-3 text-sm text-slate-700 dark:text-slate-300">
+              {tier.features.map((feat) => (
+                <li class="flex items-center gap-2">
+                  <span class="font-bold text-brand dark:text-brand-dark" aria-hidden="true">✓</span>
+                  <span>{feat}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <a
+            href={tier.ctaHref}
+            class:list={[
+              "mt-8 block rounded-lg px-5 py-3 text-center text-sm font-semibold transition-colors",
+              tier.highlighted
+                ? "bg-accent text-white hover:bg-accent-hover"
+                : "border border-brand-border text-brand-hover hover:bg-brand-light dark:border-brand/30 dark:text-brand-dark dark:hover:bg-slate-800",
+            ]}
+          >
+            {tier.ctaLabel}
+          </a>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
