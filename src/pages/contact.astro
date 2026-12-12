@@ -2,7 +2,12 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Navbar from "../components/Navbar.astro";
 import Footer from "../components/Footer.astro";
-import { siteMeta, navData, footerData, contactPageData } from "../data/siteContent";
+import {
+  siteMeta,
+  navData,
+  footerData,
+  contactPageData,
+} from "../data/siteContent";
 
 const subpageNav = {
   ...navData,
@@ -11,13 +16,20 @@ const subpageNav = {
 };
 ---
 
-<BaseLayout title={contactPageData.title} description={contactPageData.description}>
+<BaseLayout
+  title={contactPageData.title}
+  description={contactPageData.description}
+>
   <Navbar brandName={siteMeta.brandName} {...subpageNav} />
 
   <main class="mx-auto w-full max-w-2xl flex-1 px-6 py-20">
     <div class="text-center">
-      <h1 class="text-3xl font-bold tracking-tight text-slate-900 sm:text-5xl dark:text-white">{contactPageData.heading}</h1>
-      <p class="mt-4 text-slate-600 dark:text-slate-400">{contactPageData.subheading}</p>
+      <h1 class="text-3xl font-bold tracking-tight text-slate-900 sm:text-5xl dark:text-white">
+        {contactPageData.heading}
+      </h1>
+      <p class="mt-4 text-slate-600 dark:text-slate-400">
+        {contactPageData.subheading}
+      </p>
     </div>
 
     <form
@@ -26,8 +38,25 @@ const subpageNav = {
       method="POST"
       class="mt-10 space-y-6 rounded-2xl border border-slate-200 bg-white p-8 shadow-xs dark:border-slate-800 dark:bg-slate-900"
     >
+      <!-- Honeypot field for bots -->
+      <div class="sr-only" aria-hidden="true">
+        <label for="contact-website">Leave this field empty</label>
+        <input
+          id="contact-website"
+          name="company_website"
+          type="text"
+          tabindex="-1"
+          autocomplete="off"
+        />
+      </div>
+
       <div>
-        <label for="name" class="block text-sm font-medium text-slate-700 dark:text-slate-300">Name</label>
+        <label
+          for="name"
+          class="block text-sm font-medium text-slate-700 dark:text-slate-300"
+        >
+          Name
+        </label>
         <input
           id="name"
           name="name"
@@ -39,7 +68,12 @@ const subpageNav = {
       </div>
 
       <div>
-        <label for="email" class="block text-sm font-medium text-slate-700 dark:text-slate-300">Email</label>
+        <label
+          for="email"
+          class="block text-sm font-medium text-slate-700 dark:text-slate-300"
+        >
+          Email
+        </label>
         <input
           id="email"
           name="email"
@@ -51,7 +85,12 @@ const subpageNav = {
       </div>
 
       <div>
-        <label for="message" class="block text-sm font-medium text-slate-700 dark:text-slate-300">Message</label>
+        <label
+          for="message"
+          class="block text-sm font-medium text-slate-700 dark:text-slate-300"
+        >
+          Message
+        </label>
         <textarea
           id="message"
           name="message"
@@ -69,12 +108,19 @@ const subpageNav = {
         Send Message
       </button>
 
-      <p id="contact-status" role="status" class="hidden text-center text-sm font-medium"></p>
+      <p
+        id="contact-status"
+        role="status"
+        class="hidden text-center text-sm font-medium"
+      ></p>
     </form>
 
     <p class="mt-6 text-center text-sm text-slate-500 dark:text-slate-400">
       Prefer email? Write directly to{" "}
-      <a href={`mailto:${contactPageData.email}`} class="font-medium text-brand underline dark:text-brand-dark">
+      <a
+        href={`mailto:${contactPageData.email}`}
+        class="font-medium text-brand underline dark:text-brand-dark"
+      >
         {contactPageData.email}
       </a>
     </p>
@@ -84,7 +130,9 @@ const subpageNav = {
 </BaseLayout>
 
 <script>
-  const form = document.getElementById("contact-form") as HTMLFormElement | null;
+  const form = document.getElementById(
+    "contact-form",
+  ) as HTMLFormElement | null;
   const statusEl = document.getElementById("contact-status");
 
   form?.addEventListener("submit", async (e) => {
@@ -101,12 +149,14 @@ const subpageNav = {
       });
       const data = await res.json();
 
-      statusEl.textContent = data.message || (res.ok ? "Sent!" : "Failed to send.");
+      statusEl.textContent =
+        data.message || (res.ok ? "Sent!" : "Failed to send.");
       statusEl.className = `text-center text-sm font-medium ${res.ok ? "text-brand dark:text-brand-dark" : "text-accent dark:text-accent-dark"}`;
       if (res.ok) form.reset();
     } catch {
       statusEl.textContent = "Network error. Please try again.";
-      statusEl.className = "text-center text-sm font-medium text-accent dark:text-accent-dark";
+      statusEl.className =
+        "text-center text-sm font-medium text-accent dark:text-accent-dark";
     } finally {
       if (btn) btn.disabled = false;
     }

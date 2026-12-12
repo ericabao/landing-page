@@ -1,5 +1,5 @@
 import type { ImageMetadata } from "astro";
-import heroImage from "../assets/hero.png";
+import heroImage from "../assets/hero.webp";
 
 export interface NavLink {
   label: string;
@@ -38,6 +38,7 @@ export const navData = {
   links: [
     { label: "Features", href: "#features" },
     { label: "Pricing", href: "#pricing" },
+    { label: "Testimonials", href: "#testimonials" },
     { label: "FAQ", href: "#faq" },
   ] satisfies NavLink[],
   cta: { label: "Get Started", href: "#pricing" },
@@ -153,6 +154,11 @@ export const newsletterData = {
   formAction: "/api/subscribe",
 };
 
+export interface SocialLink {
+  platform: string;
+  href: string;
+}
+
 export const footerData = {
   copyright: `© ${new Date().getFullYear()} Acme Inc. All rights reserved.`,
   links: [
@@ -173,7 +179,7 @@ export const contactPageData = {
   description: "Have a question or want a custom demo? Reach out to our team.",
   heading: "Get in touch",
   subheading: "Fill out the form below and we will get back to you within one business day.",
-  email: "hello@example.com",
+  email: "eric.abao@gmail.com",
   formAction: "/api/contact",
 };
 

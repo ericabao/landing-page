@@ -5,7 +5,17 @@ export const prerender = false;
 
 export const POST: APIRoute = async ({ request }) => {
   const formData = await request.formData();
-  const email = String(formData.get("email") || "").trim();
+
+  // Honeypot check: silently ignore bots without touching Supabase
+  const honeypot = String(formData.get("company_website") || "").trim();
+  if (honeypot) {
+    return new Response(
+      JSON.stringify({ message: "Thanks for subscribing! Check your inbox soon." }),
+      { status: 200, headers: { "Content-Type": "application/json" } }
+    );
+  }
+
+  const email = String(formData.get("email") || "").trim().toLowerCase();
 
   if (!email || !email.includes("@")) {
     return new Response(JSON.stringify({ message: "Please enter a valid email address." }), {
