@@ -198,7 +198,7 @@ export const legalPagesData = {
       },
       {
         heading: "3. Your Rights",
-        body: "You may unsubscribe from emails at any time or request deletion of your data by contacting hello@example.com.",
+        body: "You may unsubscribe from emails at any time or request deletion of your data by contacting eric.abao@gmail.com.",
       },
     ],
   },
