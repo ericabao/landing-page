@@ -144,7 +144,6 @@ export const faqData = {
   ] satisfies FaqItem[],
 };
 
-// Update these two exports in src/data/siteContent.ts:
 export const newsletterData = {
   heading: "Get product updates in your inbox",
   subheading: "No spam—just launch notes and practical tips once a month.",
@@ -173,7 +172,6 @@ export const footerData = {
   ] satisfies SocialLink[],
 };
 
-// Append these new exports to src/data/siteContent.ts:
 export const contactPageData = {
   title: "Contact Us — Acme",
   description: "Have a question or want a custom demo? Reach out to our team.",
